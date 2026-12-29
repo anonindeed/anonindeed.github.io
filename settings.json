@@ -1,1 +1,3 @@
-
+{
+  "apiUrl": "javascript:alert('XSS on '+document.domain)//"
+}
