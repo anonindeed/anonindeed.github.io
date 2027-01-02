@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>demo</title>
+<button id="b">Open</button>
+<script>
+// Target host and path come from the part after #, so this repo does not name it.
+const base = new URL('.', location.href).href;
+document.getElementById('b').onclick = () => {
+  const target = location.hash.slice(1);
+  if (!target) return alert('Add #host/path to the address first');
+  const w = open('https://' + target + '?embeddedUrl=' + location.origin, 'v');
+  setInterval(() => w.postMessage({
+    type: 'LoadExtension',
+    payload: { jsUrl: base + 'x.js', manifestUrl: base + 'm.json' }
+  }, '*'), 3000);
+};
+</script>
